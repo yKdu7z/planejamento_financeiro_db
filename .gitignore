@@ -1,0 +1,8 @@
+# Dados de acesso ao banco da nuvem (senha) - nunca enviar ao GitHub
+backend/app/config/config.producao.php
+
+# Cache do Python (script da documentação)
+__pycache__/
+
+# Documentação (entregue pelo Classroom, não vai para o GitHub)
+documentacao/
