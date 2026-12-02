@@ -36,7 +36,7 @@ async function carregarMetas() {
         return `
         <div class="card-meta">
           <div class="card-meta-topo">
-            <h3>${m.nome}</h3>
+            <h3>${escaparHtml(m.nome)}</h3>
             <span class="tag ${situacao.classe}">${situacao.texto}</span>
           </div>
           <div class="barra-progresso">
@@ -65,7 +65,7 @@ async function carregarMetas() {
       btn.addEventListener('click', () => excluirMeta(btn.dataset.excluir))
     );
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -75,7 +75,7 @@ async function excluirMeta(id) {
     await api(`/metas/${id}`, { method: 'DELETE' });
     carregarMetas();
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -104,7 +104,7 @@ formMeta.addEventListener('submit', async (evento) => {
     modalFundo.classList.remove('aberto');
     carregarMetas();
   } catch (erro) {
-    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
 
@@ -132,7 +132,7 @@ formAporte.addEventListener('submit', async (evento) => {
     modalAporteFundo.classList.remove('aberto');
     carregarMetas();
   } catch (erro) {
-    modalAporteAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    modalAporteAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
 

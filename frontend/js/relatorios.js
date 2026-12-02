@@ -32,7 +32,7 @@ async function gerarRelatorio() {
     desenharGastos(dados.gastosPorCategoria);
     preencherMetas(dados.progressoMetas);
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -96,7 +96,7 @@ function preencherMetas(progressoMetas) {
     .map((m) => {
       const situacao = RÓTULO_SITUACAO[m.situacao] || RÓTULO_SITUACAO.dentro_do_planejamento;
       return `<tr>
-        <td>${m.nome}</td>
+        <td>${escaparHtml(m.nome)}</td>
         <td>${m.progresso_percentual}%</td>
         <td><span class="tag ${situacao.classe}">${situacao.texto}</span></td>
       </tr>`;

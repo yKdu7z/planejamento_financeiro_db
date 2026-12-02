@@ -10,7 +10,7 @@ async function carregarPerfil() {
     document.getElementById('salario').value = dados.salario;
     document.getElementById('moeda').value = dados.moeda;
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -35,7 +35,7 @@ document.getElementById('formPerfil').addEventListener('submit', async (evento) 
     document.getElementById('novaSenha').value = '';
     areaAlerta.innerHTML = '<div class="alerta alerta-sucesso">Perfil atualizado com sucesso.</div>';
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
 

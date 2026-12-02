@@ -30,7 +30,7 @@ function iniciarPeriodoPadrao() {
 async function carregarCategoriasDespesa() {
   const categorias = await api('/categorias?tipo=despesa');
   document.getElementById('categoria_id').innerHTML = categorias
-    .map((c) => `<option value="${c.id}">${c.nome}</option>`)
+    .map((c) => `<option value="${c.id}">${escaparHtml(c.nome)}</option>`)
     .join('');
 }
 
@@ -60,7 +60,7 @@ async function carregarOrcamentos() {
         return `
         <div class="item-orcamento">
           <div class="item-orcamento-topo">
-            <strong>${o.categoria_nome}</strong>
+            <strong>${escaparHtml(o.categoria_nome)}</strong>
             <span class="valores">${formatarMoeda(o.gastoRealizado, usuario.moeda)} de ${formatarMoeda(o.limite, usuario.moeda)} — <span style="color:${status.cor}; font-weight:600;">${status.texto}</span></span>
           </div>
           <div class="barra-progresso">
@@ -77,7 +77,7 @@ async function carregarOrcamentos() {
       btn.addEventListener('click', () => excluirOrcamento(btn.dataset.excluir))
     );
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -87,7 +87,7 @@ async function excluirOrcamento(id) {
     await api(`/orcamentos/${id}`, { method: 'DELETE' });
     carregarOrcamentos();
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -119,7 +119,7 @@ formOrcamento.addEventListener('submit', async (evento) => {
     modalFundo.classList.remove('aberto');
     carregarOrcamentos();
   } catch (erro) {
-    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
 

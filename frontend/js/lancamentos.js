@@ -21,7 +21,7 @@ async function carregarCategorias() {
 function preencherSelect(select, lista, incluirVazio, rotuloVazio) {
   const atual = select.id === 'filtroCategoria' ? '<option value="">Todas</option>' : '<option value="">Sem categoria</option>';
   select.innerHTML = atual + lista
-    .map((c) => `<option value="${c.id}">${c.nome} (${c.tipo === 'receita' ? 'receita' : 'despesa'})</option>`)
+    .map((c) => `<option value="${c.id}">${escaparHtml(c.nome)} (${c.tipo === 'receita' ? 'receita' : 'despesa'})</option>`)
     .join('');
 }
 
@@ -55,8 +55,8 @@ async function carregarLancamentos() {
         (l) => `
       <tr>
         <td>${formatarData(l.data)}</td>
-        <td>${l.descricao}</td>
-        <td>${l.categoria_nome || '—'}</td>
+        <td>${escaparHtml(l.descricao)}</td>
+        <td>${escaparHtml(l.categoria_nome || "—")}</td>
         <td><span class="tag ${l.tipo === 'receita' ? 'tag-receita' : 'tag-despesa'}">${l.tipo === 'receita' ? 'Receita' : 'Despesa'}</span></td>
         <td class="num ${l.tipo === 'receita' ? 'positivo' : ''}">${l.tipo === 'despesa' ? '-' : ''}${formatarMoeda(l.valor, usuario.moeda)}</td>
         <td class="acoes-linha">
@@ -74,7 +74,7 @@ async function carregarLancamentos() {
       btn.addEventListener('click', () => excluirLancamento(btn.dataset.excluir))
     );
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -109,7 +109,7 @@ async function excluirLancamento(id) {
     await api(`/lancamentos/${id}`, { method: 'DELETE' });
     carregarLancamentos();
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -135,7 +135,7 @@ formLancamento.addEventListener('submit', async (evento) => {
     fecharModal();
     carregarLancamentos();
   } catch (erro) {
-    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    modalAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
 

@@ -71,3 +71,11 @@ function formatarData(data) {
 function hojeISO() {
   return new Date().toISOString().slice(0, 10);
 }
+
+// Escapa caracteres especiais antes de inserir texto em HTML (proteção contra XSS).
+// Todo dado vindo do usuário ou do servidor passa por aqui antes de ir para innerHTML.
+function escaparHtml(valor) {
+  return String(valor ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}

@@ -30,7 +30,7 @@ async function carregarDashboard() {
 
     desenharGrafico(dados.despesasPorCategoria);
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 }
 
@@ -84,7 +84,7 @@ async function carregarAlertas() {
 
     container.innerHTML = alertas
       .map(
-        (a) => `<div class="item-alerta ${classePorTipo[a.tipo] || 'info'}">${a.mensagem}</div>`
+        (a) => `<div class="item-alerta ${classePorTipo[a.tipo] || 'info'}">${escaparHtml(a.mensagem)}</div>`
       )
       .join('');
   } catch (erro) {

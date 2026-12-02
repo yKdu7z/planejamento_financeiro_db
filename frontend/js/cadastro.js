@@ -22,6 +22,6 @@ document.getElementById('formCadastro').addEventListener('submit', async (evento
     Sessao.salvar(dados.usuario);
     window.location.href = 'dashboard.html';
   } catch (erro) {
-    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${erro.message}</div>`;
+    areaAlerta.innerHTML = `<div class="alerta alerta-erro">${escaparHtml(erro.message)}</div>`;
   }
 });
