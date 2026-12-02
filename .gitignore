@@ -1,8 +1,8 @@
-# Dados de acesso ao banco da nuvem (senha) - nunca enviar ao GitHub
+# Credenciais do banco (variáveis de ambiente) - nunca enviar ao GitHub
+.env
+.env.producao
 backend/app/config/config.producao.php
 
-# Cache do Python (script da documentação)
-__pycache__/
-
-# Documentação (entregue pelo Classroom, não vai para o GitHub)
+# Documentação local (PDF entregue pelo Classroom) e cache do gerador
 documentacao/
+__pycache__/
