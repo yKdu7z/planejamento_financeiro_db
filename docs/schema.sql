@@ -1,5 +1,5 @@
 -- =====================================================================
--- Sistema Web de Planejamento Financeiro - estrutura do banco (MySQL)
+-- Sistema Web de Planejamento Financeiro - schema do banco de dados (MySQL)
 --
 -- Como usar (local no WAMP ou na nuvem no InfinityFree):
 --   1. Crie o banco vazio (no WAMP: phpMyAdmin > Novo > "planejamento_financeiro";
