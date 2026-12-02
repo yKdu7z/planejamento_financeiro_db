@@ -22,6 +22,7 @@ $router->get('/dashboard', [DashboardController::class, 'resumo']);
 // Metas financeiras e aportes (RF14-RF18)
 $router->get('/metas', [MetaController::class, 'listar']);
 $router->post('/metas', [MetaController::class, 'criar']);
+$router->put('/metas/{id}', [MetaController::class, 'atualizar']);
 $router->delete('/metas/{id}', [MetaController::class, 'excluir']);
 $router->post('/metas/{id}/aportes', [MetaController::class, 'registrarAporte']);
 

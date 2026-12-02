@@ -8,6 +8,9 @@ const semMetas = document.getElementById('semMetas');
 const modalFundo = document.getElementById('modalFundo');
 const modalAlerta = document.getElementById('modalAlerta');
 const formMeta = document.getElementById('formMeta');
+const modalTitulo = document.getElementById('modalTitulo');
+
+let metasCarregadas = [];
 
 const modalAporteFundo = document.getElementById('modalAporteFundo');
 const modalAporteAlerta = document.getElementById('modalAporteAlerta');
@@ -22,6 +25,7 @@ const RÓTULO_SITUACAO = {
 async function carregarMetas() {
   try {
     const metas = await api('/metas');
+    metasCarregadas = metas;
 
     if (metas.length === 0) {
       listaMetas.innerHTML = '';
@@ -52,6 +56,7 @@ async function carregarMetas() {
           </div>
           <div class="acoes-linha" style="margin-top:12px;">
             <button class="btn btn-sucesso btn-pequeno" data-aporte="${m.id}">+ Registrar aporte</button>
+            <button class="btn btn-secundario btn-pequeno" data-editar="${m.id}">Editar</button>
             <button class="btn btn-perigo btn-pequeno" data-excluir="${m.id}">Excluir</button>
           </div>
         </div>`;
@@ -60,6 +65,9 @@ async function carregarMetas() {
 
     listaMetas.querySelectorAll('[data-aporte]').forEach((btn) =>
       btn.addEventListener('click', () => abrirModalAporte(btn.dataset.aporte))
+    );
+    listaMetas.querySelectorAll('[data-editar]').forEach((btn) =>
+      btn.addEventListener('click', () => abrirModalEdicao(metasCarregadas.find((m) => m.id == btn.dataset.editar)))
     );
     listaMetas.querySelectorAll('[data-excluir]').forEach((btn) =>
       btn.addEventListener('click', () => excluirMeta(btn.dataset.excluir))
@@ -81,10 +89,24 @@ async function excluirMeta(id) {
 
 document.getElementById('btnNovaMeta').addEventListener('click', () => {
   formMeta.reset();
+  document.getElementById('metaId').value = '';
   document.getElementById('data_inicio').value = hojeISO();
+  modalTitulo.textContent = 'Nova meta';
   modalAlerta.innerHTML = '';
   modalFundo.classList.add('aberto');
 });
+
+function abrirModalEdicao(meta) {
+  document.getElementById('metaId').value = meta.id;
+  document.getElementById('nome').value = meta.nome;
+  document.getElementById('valor_objetivo').value = meta.valor_objetivo;
+  document.getElementById('valor_inicial').value = meta.valor_inicial;
+  document.getElementById('data_inicio').value = meta.data_inicio;
+  document.getElementById('data_limite').value = meta.data_limite;
+  modalTitulo.textContent = 'Editar meta';
+  modalAlerta.innerHTML = '';
+  modalFundo.classList.add('aberto');
+}
 document.getElementById('btnCancelar').addEventListener('click', () => modalFundo.classList.remove('aberto'));
 
 formMeta.addEventListener('submit', async (evento) => {
@@ -100,7 +122,12 @@ formMeta.addEventListener('submit', async (evento) => {
   };
 
   try {
-    await api('/metas', { method: 'POST', body: JSON.stringify(corpo) });
+    const id = document.getElementById('metaId').value;
+    if (id) {
+      await api(`/metas/${id}`, { method: 'PUT', body: JSON.stringify(corpo) });
+    } else {
+      await api('/metas', { method: 'POST', body: JSON.stringify(corpo) });
+    }
     modalFundo.classList.remove('aberto');
     carregarMetas();
   } catch (erro) {

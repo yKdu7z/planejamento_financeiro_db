@@ -21,6 +21,15 @@ class MetaModel
         return Database::ultimoId();
     }
 
+    public function atualizar(int $id, int $usuarioId, array $dados): void
+    {
+        Database::executar(
+            'UPDATE metas SET nome = ?, valor_objetivo = ?, valor_inicial = ?, data_inicio = ?, data_limite = ?
+             WHERE id = ? AND usuario_id = ?',
+            [$dados['nome'], $dados['valor_objetivo'], $dados['valor_inicial'], $dados['data_inicio'], $dados['data_limite'], $id, $usuarioId]
+        );
+    }
+
     public function excluir(int $id, int $usuarioId): bool
     {
         return Database::executar('DELETE FROM metas WHERE id = ? AND usuario_id = ?', [$id, $usuarioId]) > 0;

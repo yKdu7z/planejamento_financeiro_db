@@ -29,15 +29,40 @@ class MetaController
             'data_limite' => $req->campo('data_limite'),
         ];
 
+        $this->validar($dados);
+
+        $id = $this->metas->criar($req->usuarioId, $dados);
+        return Resposta::json(['id' => $id], 201);
+    }
+
+    // Editar meta (campos não enviados mantêm o valor atual)
+    public function atualizar(Request $req): Resposta
+    {
+        $meta = $this->buscarOuFalhar($req);
+        $dados = [
+            'nome' => trim((string) $req->campo('nome', $meta['nome'])),
+            'valor_objetivo' => (float) $req->campo('valor_objetivo', $meta['valor_objetivo']),
+            'valor_inicial' => (float) $req->campo('valor_inicial', $meta['valor_inicial']),
+            'data_inicio' => $req->campo('data_inicio', $meta['data_inicio']),
+            'data_limite' => $req->campo('data_limite', $meta['data_limite']),
+        ];
+        $this->validar($dados);
+
+        $this->metas->atualizar((int) $meta['id'], $req->usuarioId, $dados);
+        return Resposta::json(['mensagem' => 'Meta atualizada com sucesso.', 'meta' => $this->servico->enriquecer($this->metas->buscar((int) $meta['id'], $req->usuarioId))]);
+    }
+
+    private function validar(array $dados): void
+    {
         if ($dados['nome'] === '' || $dados['valor_objetivo'] <= 0 || !$dados['data_inicio'] || !$dados['data_limite']) {
             throw new ErroHttp(400, 'Nome, valor objetivo, data de início e data limite são obrigatórios.');
+        }
+        if ($dados['valor_inicial'] < 0) {
+            throw new ErroHttp(400, 'O valor inicial não pode ser negativo.');
         }
         if ($dados['data_limite'] <= $dados['data_inicio']) {
             throw new ErroHttp(400, 'A data limite deve ser posterior à data de início.');
         }
-
-        $id = $this->metas->criar($req->usuarioId, $dados);
-        return Resposta::json(['id' => $id], 201);
     }
 
     public function excluir(Request $req): Resposta
